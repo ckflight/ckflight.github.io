@@ -15,6 +15,7 @@ body{margin:0;background:#070d1a}
 a{color:#22d3ee;text-decoration:none}a:hover{color:#7dd3fc}
 h1,h2,h3{font-family:'Chakra Petch',system-ui,sans-serif}
 .ckbg{background:linear-gradient(90deg,rgba(7,13,26,0.94) 0%,rgba(7,13,26,0.6) 40%,rgba(7,13,26,0) 62%),url(assets/ckbg.jpg) right bottom/cover no-repeat,#0b1230}
+@media (max-width:760px){.ckbg{background:linear-gradient(180deg,#0b1230 0%,rgba(11,18,48,0.85) 40%,rgba(11,18,48,0) 62%),url(assets/ckbg.jpg) right bottom/auto 420px no-repeat,#0b1230}.ckin{padding-bottom:400px!important}}
 </style>
 <style>html{scroll-behavior:smooth}*{box-sizing:border-box}img{max-width:100%}.chip:focus-visible,a:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}</style>
 </head>
@@ -161,7 +162,7 @@ h1,h2,h3{font-family:'Chakra Petch',system-ui,sans-serif}
 
 <!-- ============ CKFLIGHT ============ -->
 <div id="ckflight" class="ckbg" style="border-top: 1px solid #1b2a44">
-<div style="max-width: 1280px; margin: 0 auto; padding: clamp(64px,8vw,120px) clamp(16px,4vw,48px) clamp(150px,16vw,230px)">
+<div class="ckin" style="max-width: 1280px; margin: 0 auto; padding: clamp(64px,8vw,120px) clamp(16px,4vw,48px) clamp(150px,16vw,230px)">
 <div style="max-width: 680px; display: flex; flex-direction: column; gap: 16px">
 <div style="font-family: Michroma, sans-serif; font-size: 14px; color: #22d3ee">Embedded software · flight control</div>
 <h2 style="margin: 0; font-size: clamp(34px,4.2vw,54px); line-height: 1.04; color: #ffffff"><span style="letter-spacing: 0.1em; background: linear-gradient(90deg, #ffffff 0%, #a0e1ff 38%, #c4a0ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent">CKFLIGHT</span>, built from the registers up</h2>
