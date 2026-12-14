@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CKFLIGHT — Cenk Keskin</title>
+<meta name="description" content="Cenk Keskin: antenna design, RF and FMCW radar, embedded flight-control software, hardware, AI and FPV drones. Creator of CKFLIGHT.">
+<meta property="og:title" content="CKFLIGHT — Cenk Keskin">
+<meta property="og:description" content="Antennas, RF and radar, embedded software, hardware, AI and FPV drones.">
+<meta property="og:image" content="https://ckflight.github.io/assets/og.jpg">
+<link rel="icon" href="assets/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#070d1a}
+a{color:#22d3ee;text-decoration:none}a:hover{color:#7dd3fc}
+h1,h2,h3{font-family:'Chakra Petch',system-ui,sans-serif}
+.ckbg{background:linear-gradient(90deg,rgba(7,13,26,0.94) 0%,rgba(7,13,26,0.6) 40%,rgba(7,13,26,0) 62%),url(assets/ckbg.jpg) right bottom/cover no-repeat,#0b1230}
+</style>
+<style>html{scroll-behavior:smooth}*{box-sizing:border-box}img{max-width:100%}.chip:focus-visible,a:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}</style>
+</head>
+<body>
+<div style="background: #070d1a; color: #e2e8f0; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+
+<!-- ============ HERO ============ -->
+<div id="top" style="position: relative; overflow: hidden; background-color: #070d1a; background-image: radial-gradient(1.2px 1.2px at 30px 40px, #ffffff, transparent), radial-gradient(1px 1px at 120px 150px, #c7d2fe, transparent), radial-gradient(1.4px 1.4px at 200px 80px, #ffffff, transparent), radial-gradient(1px 1px at 170px 210px, #a5f3fc, transparent), radial-gradient(1px 1px at 70px 190px, #ffffff, transparent); background-size: 240px 240px">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+<defs>
+<radialGradient id="pl" cx="62%" cy="78%" r="70%"><stop offset="0" stop-color="#4c2fa8"></stop><stop offset="0.55" stop-color="#22175e"></stop><stop offset="1" stop-color="#0c0a2a"></stop></radialGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"></stop><stop offset="1" stop-color="#22d3ee"></stop></linearGradient>
+<filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"></feGaussianBlur></filter>
+</defs>
+<circle cx="40" cy="-520" r="700" fill="none" stroke="url(#rim)" stroke-width="26" filter="url(#gl)" opacity="0.85"></circle>
+<circle cx="40" cy="-520" r="700" fill="url(#pl)"></circle>
+<g fill="none" stroke="#22d3ee" stroke-opacity="0.15" stroke-width="1.2"><ellipse cx="40" cy="-520" rx="700" ry="250"></ellipse><ellipse cx="40" cy="-520" rx="700" ry="460"></ellipse><ellipse cx="40" cy="-520" rx="290" ry="700"></ellipse><ellipse cx="40" cy="-520" rx="540" ry="700"></ellipse></g>
+<circle cx="40" cy="-520" r="700" fill="none" stroke="#a5f3fc" stroke-width="3"></circle>
+<path d="M470 40 C 450 170, 360 200, 280 200 C 230 200, 200 230, 200 280 L 200 900" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-opacity="0.85"></path>
+<circle cx="470" cy="40" r="7" fill="#070d1a" stroke="#a5f3fc" stroke-width="3"></circle>
+</svg>
+
+<!-- nav -->
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 20px clamp(16px,4vw,48px); display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; color: #ffffff">
+<img src="assets/logo.png" alt="CKFLIGHT eagle logo" style="width: 40px; height: 40px; border-radius: 10px">
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 25px; line-height: 1; letter-spacing: 0.1em; background: linear-gradient(90deg, #ffffff 0%, #a0e1ff 38%, #c4a0ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent">CKFLIGHT</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 1.3px; background: linear-gradient(90deg, rgba(60,200,255,0), #3cc8ff)"></span><span style="font-family: Michroma, sans-serif; font-size: 7px; letter-spacing: 0.42em; background: linear-gradient(90deg, #3cc8ff, #966eff); -webkit-background-clip: text; background-clip: text; color: transparent">PLATFORM</span><span style="flex: 1; min-width: 14px; height: 1.3px; background: linear-gradient(90deg, #966eff, rgba(150,110,255,0))"></span></span></span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; font-size: 15px; font-weight: 500">
+<a href="#ckflight" style="color: #e2e8f0">Flight control</a>
+<a href="#ai" style="color: #e2e8f0">AI &amp; vision</a>
+<a href="#radar" style="color: #e2e8f0">Radar</a>
+<a href="#hardware" style="color: #e2e8f0">Hardware</a>
+<a href="#antenna" style="color: #e2e8f0">Antennas</a>
+<a href="#contact" style="color: #04121a; background: #22d3ee; padding: 9px 16px; border-radius: 8px; font-weight: 600">Contact</a>
+</div>
+</div>
+
+<!-- hero body -->
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(110px,13vw,180px) clamp(16px,4vw,48px) clamp(64px,8vw,110px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+<svg viewBox="0 0 800 800" style="position: absolute; left: 50%; top: 50%; width: min(980px, 130vw); height: auto; transform: translate(-50%, -54%); pointer-events: none" aria-hidden="true">
+<defs>
+<radialGradient id="hg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#22d3ee" stop-opacity="0.16"></stop><stop offset="0.6" stop-color="#8b5cf6" stop-opacity="0.06"></stop><stop offset="1" stop-color="#070d1a" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="hs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"></stop><stop offset="1" stop-color="#22d3ee" stop-opacity="0.22"></stop></linearGradient>
+</defs>
+<circle cx="400" cy="400" r="390" fill="url(#hg)"></circle>
+<g fill="none" stroke="#22d3ee"><circle cx="400" cy="400" r="370" stroke-opacity="0.22" stroke-width="1.5"></circle><circle cx="400" cy="400" r="280" stroke-opacity="0.14"></circle><circle cx="400" cy="400" r="190" stroke-opacity="0.12"></circle></g>
+<circle cx="400" cy="400" r="330" fill="none" stroke="#8b5cf6" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="2 14"></circle>
+<path d="M400 400 L400 30 A370 370 0 0 1 661.6 138.4 Z" fill="url(#hs)"></path>
+<g stroke="#22d3ee" stroke-opacity="0.5" stroke-width="2"><path d="M400 22v18M400 760v18M22 400h18M760 400h18"></path></g>
+<g fill="#fb923c"><circle cx="590" cy="190" r="5"></circle><circle cx="215" cy="560" r="4" fill-opacity="0.6"></circle></g>
+<g fill="#22d3ee" fill-opacity="0.7"><circle cx="640" cy="520" r="3.5"></circle><circle cx="170" cy="250" r="3"></circle></g>
+</svg>
+<div style="position: relative; font-size: 15px; font-weight: 600; color: #67e8f9">Cenk Keskin · Electronic Warfare System Design Engineer · Türkiye</div>
+<h1 style="position: relative; margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: clamp(56px,10vw,148px); line-height: 0.95; font-weight: 700; letter-spacing: 0.1em; padding-left: 0.1em; background: linear-gradient(90deg, #ffffff 0%, #a0e1ff 38%, #c4a0ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 28px rgba(34,211,238,0.4))">CKFLIGHT</h1>
+<div style="position: relative; display: flex; align-items: center; gap: 16px; width: min(100%, 720px)"><span style="flex: 1; min-width: 20px; height: 1.5px; background: linear-gradient(90deg, rgba(60,200,255,0), #3cc8ff)"></span><span style="font-family: Michroma, sans-serif; font-size: clamp(10px,1.05vw,15px); letter-spacing: 0.34em; white-space: nowrap; background: linear-gradient(90deg, #3cc8ff, #966eff); -webkit-background-clip: text; background-clip: text; color: transparent">FLIGHT CONTROLLER PLATFORM</span><span style="flex: 1; min-width: 20px; height: 1.5px; background: linear-gradient(90deg, #966eff, rgba(150,110,255,0))"></span></div>
+<p style="position: relative; margin: 6px 0 0; font-size: clamp(17px,1.5vw,20px); line-height: 1.55; color: #b4c0d4; max-width: 680px">STM32 F4 · H7 · N6 flight control at 8 kHz, its own desktop Configurator and a simulator that flies the real firmware. Alongside it: edge AI, RF and FPGA radar, hardware and antenna design.</p>
+<div style="position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 880px">
+
+<span style="font-size: 14px; font-weight: 600; color: #e2e8f0; background: rgba(13,23,41,0.8); border: 1px solid #24375a; padding: 6px 12px; border-radius: 999px"><span style="color: #f472b6">●</span> FPV drones</span>
+
+
+<span style="font-size: 14px; font-weight: 600; color: #e2e8f0; background: rgba(13,23,41,0.8); border: 1px solid #24375a; padding: 6px 12px; border-radius: 999px"><span style="color: #22d3ee">●</span> Embedded software</span>
+
+
+<span style="font-size: 14px; font-weight: 600; color: #e2e8f0; background: rgba(13,23,41,0.8); border: 1px solid #24375a; padding: 6px 12px; border-radius: 999px"><span style="color: #a78bfa">●</span> AI &amp; vision</span>
+
+
+<span style="font-size: 14px; font-weight: 600; color: #e2e8f0; background: rgba(13,23,41,0.8); border: 1px solid #24375a; padding: 6px 12px; border-radius: 999px"><span style="color: #fb923c">●</span> RF &amp; radar</span>
+
+
+<span style="font-size: 14px; font-weight: 600; color: #e2e8f0; background: rgba(13,23,41,0.8); border: 1px solid #24375a; padding: 6px 12px; border-radius: 999px"><span style="color: #22c55e">●</span> Hardware</span>
+
+
+<span style="font-size: 14px; font-weight: 600; color: #e2e8f0; background: rgba(13,23,41,0.8); border: 1px solid #24375a; padding: 6px 12px; border-radius: 999px"><span style="color: #facc15">●</span> Antenna design</span>
+
+</div>
+<div style="position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px">
+<a href="#ckflight" style="background: #22d3ee; color: #04121a; padding: 14px 24px; border-radius: 8px; font-weight: 600; box-shadow: 0 0 24px rgba(34,211,238,0.35)">Explore CKFLIGHT</a>
+<a href="https://github.com/ckflight" style="border: 1.5px solid #8b5cf6; color: #ffffff; padding: 13px 24px; border-radius: 8px; font-weight: 600; background: rgba(13,23,41,0.6)">github.com/ckflight ›</a>
+</div>
+</div>
+
+<!-- discipline strip -->
+<div id="work" style="position: relative; max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px,4vw,48px) clamp(56px,7vw,96px)">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px">
+
+<a href="#ckflight" style="display: flex; flex-direction: column; gap: 12px; background: linear-gradient(165deg, #f472b626 0%, #0d1729 60%); border: 1px solid #f472b640; border-radius: 14px; padding: 20px; color: #e2e8f0">
+<span style="width: 56px; height: 56px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 25%, #f472b626, #070d1a 75%); border: 1px solid #f472b6; box-shadow: 0 0 22px #f472b655, inset 0 0 14px #f472b655">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="filter: drop-shadow(0 0 3px #f472b6)"><path d="M6 6m-3.2 0a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0-6.4 0M18 6m-3.2 0a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0-6.4 0M6 18m-3.2 0a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0-6.4 0M18 18m-3.2 0a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0-6.4 0M8.4 8.4L10 10M15.6 8.4L14 10M8.4 15.6L10 14M15.6 15.6L14 14M10 10h4v4h-4z"></path><path d="M6 6m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0M18 6m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0M6 18m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0M18 18m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="#f472b6" stroke="none"></path></svg>
+</span>
+<h3 style="margin: 0; font-size: 18px; color: #ffffff">FPV drones</h3>
+<p style="margin: 0; font-size: 14px; color: #94a3b8">Racing pilot, autonomy, real-firmware SITL.</p>
+</a>
+
+
+<a href="#ckflight" style="display: flex; flex-direction: column; gap: 12px; background: linear-gradient(165deg, #22d3ee26 0%, #0d1729 60%); border: 1px solid #22d3ee40; border-radius: 14px; padding: 20px; color: #e2e8f0">
+<span style="width: 56px; height: 56px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 25%, #22d3ee26, #070d1a 75%); border: 1px solid #22d3ee; box-shadow: 0 0 22px #22d3ee55, inset 0 0 14px #22d3ee55">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="filter: drop-shadow(0 0 3px #22d3ee)"><path d="M7 7h10v10H7zM10 10h4v4h-4zM9.5 3v4M14.5 3v4M9.5 17v4M14.5 17v4M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"></path><path d="M12 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0" fill="#22d3ee" stroke="none"></path></svg>
+</span>
+<h3 style="margin: 0; font-size: 18px; color: #ffffff">Embedded software</h3>
+<p style="margin: 0; font-size: 14px; color: #94a3b8">Bare-metal C on STM32, 8 kHz flight loop.</p>
+</a>
+
+
+<a href="#ai" style="display: flex; flex-direction: column; gap: 12px; background: linear-gradient(165deg, #a78bfa26 0%, #0d1729 60%); border: 1px solid #a78bfa40; border-radius: 14px; padding: 20px; color: #e2e8f0">
+<span style="width: 56px; height: 56px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 25%, #a78bfa26, #070d1a 75%); border: 1px solid #a78bfa; box-shadow: 0 0 22px #a78bfa55, inset 0 0 14px #a78bfa55">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="filter: drop-shadow(0 0 3px #a78bfa)"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M6 12s2.4-4.2 6-4.2 6 4.2 6 4.2-2.4 4.2-6 4.2-6-4.2-6-4.2z"></path><path d="M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0" fill="#a78bfa" stroke="none"></path></svg>
+</span>
+<h3 style="margin: 0; font-size: 18px; color: #ffffff">AI &amp; vision</h3>
+<p style="margin: 0; font-size: 14px; color: #94a3b8">Camera positioning and STM32N6 edge AI.</p>
+</a>
+
+
+<a href="#radar" style="display: flex; flex-direction: column; gap: 12px; background: linear-gradient(165deg, #fb923c26 0%, #0d1729 60%); border: 1px solid #fb923c40; border-radius: 14px; padding: 20px; color: #e2e8f0">
+<span style="width: 56px; height: 56px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 25%, #fb923c26, #070d1a 75%); border: 1px solid #fb923c; box-shadow: 0 0 22px #fb923c55, inset 0 0 14px #fb923c55">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="filter: drop-shadow(0 0 3px #fb923c)"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12m-4.5 0a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M12 12L18.4 5.6M12 3v2.2M21 12h-2.2M12 21v-2.2M3 12h2.2"></path><path d="M15.6 9.2m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0M8 15m-0.9 0a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0-1.8 0" fill="#fb923c" stroke="none"></path></svg>
+</span>
+<h3 style="margin: 0; font-size: 18px; color: #ffffff">RF &amp; radar</h3>
+<p style="margin: 0; font-size: 14px; color: #94a3b8">FMCW front-ends, PLL/VCO chirps, PA chains.</p>
+</a>
+
+
+<a href="#hardware" style="display: flex; flex-direction: column; gap: 12px; background: linear-gradient(165deg, #22c55e26 0%, #0d1729 60%); border: 1px solid #22c55e40; border-radius: 14px; padding: 20px; color: #e2e8f0">
+<span style="width: 56px; height: 56px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 25%, #22c55e26, #070d1a 75%); border: 1px solid #22c55e; box-shadow: 0 0 22px #22c55e55, inset 0 0 14px #22c55e55">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="filter: drop-shadow(0 0 3px #22c55e)"><path d="M3 5h18v14H3zM7 9h4v4H7zM14 7v4h4M7 16h6M15 16h3M18 11v5"></path><path d="M14 7m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0M18 16m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0M13 16m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="#22c55e" stroke="none"></path></svg>
+</span>
+<h3 style="margin: 0; font-size: 18px; color: #ffffff">Hardware</h3>
+<p style="margin: 0; font-size: 14px; color: #94a3b8">Flight controllers, ESCs, a 6-layer FPGA radar.</p>
+</a>
+
+
+<a href="#antenna" style="display: flex; flex-direction: column; gap: 12px; background: linear-gradient(165deg, #facc1526 0%, #0d1729 60%); border: 1px solid #facc1540; border-radius: 14px; padding: 20px; color: #e2e8f0">
+<span style="width: 56px; height: 56px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 25%, #facc1526, #070d1a 75%); border: 1px solid #facc15; box-shadow: 0 0 22px #facc1555, inset 0 0 14px #facc1555">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="filter: drop-shadow(0 0 3px #facc15)"><path d="M12 10.5V21M8.5 21h7M12 10.5L9 21M12 10.5L15 21M8.6 5.6a4.8 4.8 0 0 0 0 6.8M15.4 5.6a4.8 4.8 0 0 1 0 6.8M5.8 2.8a8.8 8.8 0 0 0 0 12.4M18.2 2.8a8.8 8.8 0 0 1 0 12.4"></path><path d="M12 9m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0" fill="#facc15" stroke="none"></path></svg>
+</span>
+<h3 style="margin: 0; font-size: 18px; color: #ffffff">Antenna design</h3>
+<p style="margin: 0; font-size: 14px; color: #94a3b8">5.8 GHz patch arrays and feed networks in CST.</p>
+</a>
+
+</div>
+</div>
+</div>
+
+<!-- ============ CKFLIGHT ============ -->
+<div id="ckflight" class="ckbg" style="border-top: 1px solid #1b2a44">
+<div style="max-width: 1280px; margin: 0 auto; padding: clamp(64px,8vw,120px) clamp(16px,4vw,48px) clamp(150px,16vw,230px)">
+<div style="max-width: 680px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-family: Michroma, sans-serif; font-size: 14px; color: #22d3ee">Embedded software · flight control</div>
+<h2 style="margin: 0; font-size: clamp(34px,4.2vw,54px); line-height: 1.04; color: #ffffff"><span style="letter-spacing: 0.1em; background: linear-gradient(90deg, #ffffff 0%, #a0e1ff 38%, #c4a0ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent">CKFLIGHT</span>, built from the registers up</h2>
+<p style="margin: 0; font-size: 17px; color: #c3cee0; max-width: 620px">One bare-metal C codebase for STM32 F4, H7 and N6, its own desktop Configurator, and a simulator that flies the real firmware. The F4 board is also an official Betaflight target.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<div style="position: relative; overflow: hidden; background: linear-gradient(135deg, #22d3ee22, rgba(10,18,34,0.9) 70%); border: 1px solid #22d3ee66; border-radius: 10px; padding: 9px 12px 9px 16px; box-shadow: 0 0 18px #22d3ee22"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #22d3ee; box-shadow: 0 0 10px #22d3ee"></span><div style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 0.2em; color: #22d3ee">FIRMWARE</div><div style="font-family: 'Chakra Petch', sans-serif; font-size: 16px; font-weight: 700; color: #ffffff; line-height: 1.3; white-space: nowrap">v5.0.0</div></div>
+<div style="position: relative; overflow: hidden; background: linear-gradient(135deg, #fb923c22, rgba(10,18,34,0.9) 70%); border: 1px solid #fb923c66; border-radius: 10px; padding: 9px 12px 9px 16px; box-shadow: 0 0 18px #fb923c22"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #fb923c; box-shadow: 0 0 10px #fb923c"></span><div style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 0.2em; color: #fb923c">ESC OUTPUT</div><div style="font-family: 'Chakra Petch', sans-serif; font-size: 16px; font-weight: 700; color: #ffffff; line-height: 1.3; white-space: nowrap">DShot600 · BLHeli</div></div>
+<div style="position: relative; overflow: hidden; background: linear-gradient(135deg, #a78bfa22, rgba(10,18,34,0.9) 70%); border: 1px solid #a78bfa66; border-radius: 10px; padding: 9px 12px 9px 16px; box-shadow: 0 0 18px #a78bfa22"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #a78bfa; box-shadow: 0 0 10px #a78bfa"></span><div style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 0.2em; color: #a78bfa">RECEIVERS</div><div style="font-family: 'Chakra Petch', sans-serif; font-size: 16px; font-weight: 700; color: #ffffff; line-height: 1.3; white-space: nowrap">CRSF · SBUS · ELRS</div></div>
+<div style="position: relative; overflow: hidden; background: linear-gradient(135deg, #22c55e22, rgba(10,18,34,0.9) 70%); border: 1px solid #22c55e66; border-radius: 10px; padding: 9px 12px 9px 16px; box-shadow: 0 0 18px #22c55e22"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #22c55e; box-shadow: 0 0 10px #22c55e"></span><div style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 0.2em; color: #22c55e">BUILD</div><div style="font-family: 'Chakra Petch', sans-serif; font-size: 16px; font-weight: 700; color: #ffffff; line-height: 1.3; white-space: nowrap">CMake + Ninja</div></div>
+</div>
+</div>
+</div>
+</div>
+<div style="background: #0a1222; border-bottom: 1px solid #1b2a44">
+<div style="max-width: 1280px; margin: 0 auto; padding: clamp(36px,5vw,64px) clamp(16px,4vw,48px) clamp(56px,7vw,104px)">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px">
+
+<div style="background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 16px 18px">
+<div style="font-size: 12px; font-weight: 600; color: #7c8ba6">Code</div>
+<div style="font-family: 'Chakra Petch', sans-serif; font-size: 32px; font-weight: 700; color: #ffffff; line-height: 1.2">330k+</div>
+<div style="font-size: 13px; color: #7c8ba6">lines authored</div>
+</div>
+
+
+<div style="background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 16px 18px">
+<div style="font-size: 12px; font-weight: 600; color: #7c8ba6">Loop</div>
+<div style="font-family: 'Chakra Petch', sans-serif; font-size: 32px; font-weight: 700; color: #22c55e; line-height: 1.2">8 kHz</div>
+<div style="font-size: 13px; color: #7c8ba6">gyro · PID · DShot</div>
+</div>
+
+
+<div style="background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 16px 18px">
+<div style="font-size: 12px; font-weight: 600; color: #7c8ba6">Families</div>
+<div style="font-family: 'Chakra Petch', sans-serif; font-size: 32px; font-weight: 700; color: #22d3ee; line-height: 1.2">F4·H7·N6</div>
+<div style="font-size: 13px; color: #7c8ba6">one codebase + SITL</div>
+</div>
+
+
+<div style="background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 16px 18px">
+<div style="font-size: 12px; font-weight: 600; color: #7c8ba6">Parameters</div>
+<div style="font-family: 'Chakra Petch', sans-serif; font-size: 32px; font-weight: 700; color: #ffffff; line-height: 1.2">240+</div>
+<div style="font-size: 13px; color: #7c8ba6">self-described over USB</div>
+</div>
+
+
+<div style="background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 16px 18px">
+<div style="font-size: 12px; font-weight: 600; color: #7c8ba6">Safety</div>
+<div style="font-family: 'Chakra Petch', sans-serif; font-size: 32px; font-weight: 700; color: #fb923c; line-height: 1.2">3 layers</div>
+<div style="font-size: 13px; color: #7c8ba6">independent motor stop</div>
+</div>
+
+
+<div style="background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 16px 18px">
+<div style="font-size: 12px; font-weight: 600; color: #7c8ba6">Simulator</div>
+<div style="font-family: 'Chakra Petch', sans-serif; font-size: 32px; font-weight: 700; color: #a78bfa; line-height: 1.2">20</div>
+<div style="font-size: 13px; color: #7c8ba6">automated scenarios</div>
+</div>
+
+</div>
+
+<h3 style="margin: 48px 0 14px; font-size: 24px; color: #ffffff">Motors never keep spinning once the firmware loses control</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px">
+
+<div style="background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><b style="color: #ffffff; font-size: 17px">1 · Output guard</b><span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; color: #22c55e">250 ms</span></div>
+<p style="margin: 0; font-size: 14px; color: #a9b6cc">A TIM7 interrupt at priority 0 with its own counter sends STOP and latches if the loop stops sending frames.</p>
+</div>
+
+
+<div style="background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><b style="color: #ffffff; font-size: 17px">2 · Emergency stop</b><span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; color: #22c55e">Immediate</span></div>
+<p style="margin: 0; font-size: 14px; color: #a9b6cc">Every fault handler sends 10 STOP frames by polling the hardware, then holds the lines low.</p>
+</div>
+
+
+<div style="background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><b style="color: #ffffff; font-size: 17px">3 · ESC signal loss</b><span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; color: #22c55e">ESC side</span></div>
+<p style="margin: 0; font-size: 14px; color: #a9b6cc">Frames only come from the flight loop, so on any deeper hang the ESC sees silence and stops.</p>
+</div>
+
+</div>
+
+<!-- configurator showcase -->
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: flex-end; justify-content: space-between; margin: 56px 0 18px">
+<div>
+<h3 style="margin: 0 0 6px; font-size: clamp(26px,3vw,36px); color: #ffffff"><span style="letter-spacing: 0.08em; background: linear-gradient(90deg, #ffffff 0%, #a0e1ff 38%, #c4a0ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent">CKFLIGHT</span> Configurator</h3>
+<p style="margin: 0; font-size: 15px; color: #94a3b8; max-width: 720px">PySide6 desktop app for Linux and Windows, in English and Turkish, with a virtual FC so every page works without hardware.</p>
+</div>
+<div style="font-size: 14px; color: #7c8ba6">22 pages · CKLink over USB</div>
+</div>
+<div role="tablist" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px">
+
+<button type="button" class="tab" data-tg="cfg" data-ix="0" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #22d3ee; background: #22d3ee; color: #04121a">Setup</button>
+
+
+<button type="button" class="tab" data-tg="cfg" data-ix="1" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">PID tuning</button>
+
+
+<button type="button" class="tab" data-tg="cfg" data-ix="2" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">Rates &amp; RC</button>
+
+
+<button type="button" class="tab" data-tg="cfg" data-ix="3" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">Filters</button>
+
+
+<button type="button" class="tab" data-tg="cfg" data-ix="4" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">GPS &amp; mission</button>
+
+
+<button type="button" class="tab" data-tg="cfg" data-ix="5" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">Simulation</button>
+
+
+<button type="button" class="tab" data-tg="cfg" data-ix="6" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">Log analysis</button>
+
+
+<button type="button" class="tab" data-tg="cfg" data-ix="7" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">AutoTune</button>
+
+
+<button type="button" class="tab" data-tg="cfg" data-ix="8" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">AI / camera</button>
+
+
+<button type="button" class="tab" data-tg="cfg" data-ix="9" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">Programming</button>
+
+
+<button type="button" class="tab" data-tg="cfg" data-ix="10" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">All parameters</button>
+
+</div>
+
+<div class="tabpanel" data-tg="cfg" data-ix="0" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #1b2a44; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/setup.jpg" alt="Setup page with a live 3D model of the aircraft" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
+<video src="" poster="assets/setup.jpg" autoplay="" muted="" loop="" playsinline="" style="display: none; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></video>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">Setup</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">Everything about the connected FC on one screen.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Live 3D model and artificial horizon</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Sticks, motors, loop time and link health</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Accelerometer calibration and defaults</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Profile export and import</div>
+</div>
+</div>
+
+
+<div class="tabpanel" data-tg="cfg" data-ix="1" style="display: none; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #1b2a44; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/pid.jpg" alt="PID tuning page" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
+<video src="" poster="assets/pid.jpg" autoplay="" muted="" loop="" playsinline="" style="display: none; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></video>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">PID tuning</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">Tune live: changes go to the FC instantly, Save makes them permanent.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>The active PID table, read live from the FC</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Simplified tuning sliders</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Feedforward, TPA and anti-gravity</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Unsaved values shown in orange</div>
+</div>
+</div>
+
+
+<div class="tabpanel" data-tg="cfg" data-ix="2" style="display: none; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #1b2a44; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/rates.jpg" alt="Rates and RC page" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
+<video src="" poster="assets/rates.jpg" autoplay="" muted="" loop="" playsinline="" style="display: none; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></video>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">Rates &amp; RC</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">Rate curves computed with the firmware’s own formula.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Betaflight-style rate curves</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Live stick position on the curve</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Max rotation rate and deadband</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>RC smoothing</div>
+</div>
+</div>
+
+
+<div class="tabpanel" data-tg="cfg" data-ix="3" style="display: none; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #1b2a44; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/filters.jpg" alt="Filters page with frequency response" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
+<video src="" poster="assets/filters.jpg" autoplay="" muted="" loop="" playsinline="" style="display: none; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></video>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">Filters</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">See what the filter chain does before you fly it.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Gyro low-pass and two notches</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Analytic frequency response</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Filter delay in milliseconds</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Overlay with the noise of a real log</div>
+</div>
+</div>
+
+
+<div class="tabpanel" data-tg="cfg" data-ix="4" style="display: none; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #1b2a44; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/mission.jpg" alt="GPS and mission planner" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
+<video src="" poster="assets/mission.jpg" autoplay="" muted="" loop="" playsinline="" style="display: none; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></video>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">GPS &amp; mission</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">Plan a waypoint mission on the map and send it to the FC.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Satellite, street and topographic maps</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Click to add waypoints, set altitude and speed</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Upload to and read back from the FC</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Live GPS fix and home position</div>
+</div>
+</div>
+
+
+<div class="tabpanel" data-tg="cfg" data-ix="5" style="display: none; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #1b2a44; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/sim_poster.jpg" alt="A waypoint mission flown by the real firmware in the simulator" style="display: none; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
+<video src="assets/sim.mp4" poster="assets/sim_poster.jpg" autoplay="" muted="" loop="" playsinline="" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></video>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">Simulation</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">SITL: the real firmware compiled for the PC, flying a physics model inside the app.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Virtual radio or full missions</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Wind, turbulence, link, GPS and battery faults</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>True state next to the firmware’s estimate</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>20 automated pass/fail scenarios</div>
+</div>
+</div>
+
+
+<div class="tabpanel" data-tg="cfg" data-ix="6" style="display: none; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #1b2a44; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/spectro.jpg" alt="Blackbox log spectrogram" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
+<video src="" poster="assets/spectro.jpg" autoplay="" muted="" loop="" playsinline="" style="display: none; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></video>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">Log analysis</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">Open a blackbox log and get the answers, not just the plots.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Summary with automatic insights</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Noise spectrum and spectrogram</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Step response (Welch H1, confidence band)</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Closed-loop frequency response and margins</div>
+</div>
+</div>
+
+
+<div class="tabpanel" data-tg="cfg" data-ix="7" style="display: none; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #1b2a44; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/autotune.jpg" alt="AutoTune page" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
+<video src="" poster="assets/autotune.jpg" autoplay="" muted="" loop="" playsinline="" style="display: none; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></video>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">AutoTune</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">Tuning from flight logs: the pilot flies, the toolchain closes the loop.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Plant model (gain, time constant, delay) from a log</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Filters, sliders, yaw PID, feedforward together</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Round-by-round tune sessions</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Character slider: aggressive to smooth</div>
+</div>
+</div>
+
+
+<div class="tabpanel" data-tg="cfg" data-ix="8" style="display: none; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #1b2a44; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/vision.jpg" alt="Camera and Uplink tab with two cameras and a 3D room map" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
+<video src="" poster="assets/vision.jpg" autoplay="" muted="" loop="" playsinline="" style="display: none; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></video>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">AI / camera</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">Indoor positioning: cameras find the drone, the app sends its position over ELRS.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Lock-on LED tracking on every camera</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Live 2D / 3D room map</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Uplink control with drone telemetry</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Session recording for analysis</div>
+</div>
+</div>
+
+
+<div class="tabpanel" data-tg="cfg" data-ix="9" style="display: none; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #1b2a44; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/programming.jpg" alt="Programming page" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
+<video src="" poster="assets/programming.jpg" autoplay="" muted="" loop="" playsinline="" style="display: none; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></video>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">Programming</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">Flash any target straight from the app.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>ST-LINK and USB DFU</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Chip erase</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>STM32N6 external flash with the FSBL</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Uses STM32CubeProgrammer under the hood</div>
+</div>
+</div>
+
+
+<div class="tabpanel" data-tg="cfg" data-ix="10" style="display: none; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #1b2a44; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/parameters.jpg" alt="All parameters page" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
+<video src="" poster="assets/parameters.jpg" autoplay="" muted="" loop="" playsinline="" style="display: none; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></video>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">All parameters</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">Generated from the firmware’s own table over CKLink.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>240+ live parameters</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Names, ranges and options sent by the FC</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>New firmware parameters appear automatically</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee"></span>Search and edit in place</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ============ AI & VISION ============ -->
+<div>
+<div id="ai" style="max-width: 1280px; margin: 0 auto; padding: clamp(56px,7vw,104px) clamp(16px,4vw,48px)">
+<div style="font-family: Michroma, sans-serif; font-size: 14px; color: #a78bfa">AI · computer vision · edge AI</div>
+<h2 style="margin: 10px 0 12px; font-size: clamp(34px,4.2vw,54px); line-height: 1.04; color: #ffffff">Indoors, the room becomes the GPS</h2>
+<p style="margin: 0 0 28px; font-size: 17px; color: #a9b6cc; max-width: 760px">Ordinary cameras watch the drone, the Configurator turns each frame into a 3D position, and a second ELRS link carries it to the flight controller.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<img src="assets/vision.jpg" alt="Camera and Uplink tab: two cameras tracking the drone and a 3D room map" style="flex: 1 1 560px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; border: 1px solid #1b2a44">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #1a1440; border: 1.5px solid #a78bfa; color: #ffffff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">1</span>
+<div><b style="color: #ffffff">Room cameras</b><div style="font-size: 14px; color: #a9b6cc">One camera gives a 2D map; two or more are triangulated into 3D.</div></div>
+</div>
+
+
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #1a1440; border: 1.5px solid #a78bfa; color: #ffffff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">2</span>
+<div><b style="color: #ffffff">Configurator + OpenCV</b><div style="font-size: 14px; color: #a9b6cc">LED colour, bright-spot or background tracking with lock-on and learned static lights.</div></div>
+</div>
+
+
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #1a1440; border: 1.5px solid #a78bfa; color: #ffffff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">3</span>
+<div><b style="color: #ffffff">Uplink bridge</b><div style="font-size: 14px; color: #a9b6cc">CKFLIGHTF4_UPLINK sends the latest CRSF frame at a fixed 250 Hz.</div></div>
+</div>
+
+
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #1a1440; border: 1.5px solid #a78bfa; color: #ffffff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">4</span>
+<div><b style="color: #ffffff">Second ELRS link</b><div style="font-size: 14px; color: #a9b6cc">Its own binding phrase, separate from the pilot’s radio.</div></div>
+</div>
+
+
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #1a1440; border: 1.5px solid #a78bfa; color: #ffffff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">5</span>
+<div><b style="color: #ffffff">Flight controller</b><div style="font-size: 14px; color: #a9b6cc">CK_VISION_POS decodes the position at 100 Hz, like a GPS fix.</div></div>
+</div>
+
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; margin-top: 28px">
+
+<div style="border-top: 2px solid #a78bfa; padding-top: 12px"><div style="font-family: 'Chakra Petch', sans-serif; font-size: 30px; font-weight: 700; color: #ffffff">0.4–1.3 ms</div><div style="font-size: 14px; color: #94a3b8">detection per frame</div></div>
+
+
+<div style="border-top: 2px solid #a78bfa; padding-top: 12px"><div style="font-family: 'Chakra Petch', sans-serif; font-size: 30px; font-weight: 700; color: #ffffff">21 µs</div><div style="font-size: 14px; color: #94a3b8">two-camera triangulation</div></div>
+
+
+<div style="border-top: 2px solid #a78bfa; padding-top: 12px"><div style="font-family: 'Chakra Petch', sans-serif; font-size: 30px; font-weight: 700; color: #ffffff">~3 mm</div><div style="font-size: 14px; color: #94a3b8">per pixel of error, cameras at 90°</div></div>
+
+
+<div style="border-top: 2px solid #a78bfa; padding-top: 12px"><div style="font-family: 'Chakra Petch', sans-serif; font-size: 30px; font-weight: 700; color: #ffffff">250 Hz</div><div style="font-size: 14px; color: #94a3b8">uplink frame rate</div></div>
+
+</div>
+<div style="margin-top: 32px; background: #0d1729; border: 1px solid #2e2563; border-radius: 14px; padding: clamp(18px,3vw,28px); display: flex; flex-wrap: wrap; gap: 16px 40px">
+<div style="flex: 1 1 280px; min-width: 0">
+<h3 style="margin: 0 0 6px; font-size: 22px; color: #ffffff">Edge AI on STM32N6</h3>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">Cortex-M55 with a neural-network accelerator. The flight loop is the highest-priority ThreadX thread; AI, camera and LCD use the remaining CPU time.</p>
+</div>
+<div style="flex: 2 1 420px; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; font-size: 14px; font-weight: 600">
+<span style="background: #1a1440; color: #ddd6fe; padding: 6px 12px; border-radius: 6px">OV5640 camera via DCMIPP</span>
+<span style="background: #1a1440; color: #ddd6fe; padding: 6px 12px; border-radius: 6px">BlazeFace face detection</span>
+<span style="background: #1a1440; color: #ddd6fe; padding: 6px 12px; border-radius: 6px">Face recognition &amp; Re-ID</span>
+<span style="background: #1a1440; color: #ddd6fe; padding: 6px 12px; border-radius: 6px">int8 MobileFaceNet embeddings</span>
+<span style="background: #1a1440; color: #ddd6fe; padding: 6px 12px; border-radius: 6px">LCD overlays</span>
+<span style="background: #1a1440; color: #ddd6fe; padding: 6px 12px; border-radius: 6px">Ethernet (NetX Duo) · USB CDC</span>
+<span style="background: #1a1440; color: #ddd6fe; padding: 6px 12px; border-radius: 6px">Own FSBL from external NOR flash</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============ RADAR ============ -->
+<div id="radar" style="background: #0a1222; border-top: 1px solid #1b2a44; border-bottom: 1px solid #1b2a44">
+<div style="max-width: 1280px; margin: 0 auto; padding: clamp(56px,7vw,104px) clamp(16px,4vw,48px)">
+<div style="font-family: Michroma, sans-serif; font-size: 14px; color: #fb923c">RF · FPGA · signal processing</div>
+<h2 style="margin: 10px 0 12px; font-size: clamp(34px,4.2vw,54px); line-height: 1.04; color: #ffffff">FMCW radar, from chirp to SAR image</h2>
+<p style="margin: 0 0 28px; font-size: 17px; color: #a9b6cc; max-width: 780px">Three generations of C-band FMCW radar. FMCW3 is a dual-receiver, 6-layer KiCad board with an Artix-7 FPGA, where the RF, PCB, VHDL, DSP and Python are all my own work, and Radar Studio Pro is the desktop tool that turns its data into detections, range-Doppler maps and SAR images.</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 0; border: 1px solid #24375a; border-radius: 12px; overflow: hidden">
+
+<div style="background: #0d1729; padding: 16px; border-right: 1px solid #1b2a44; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 12px; font-weight: 600; color: #fb923c">Synthesis</div>
+<b style="color: #ffffff; font-size: 16px">ADF4158 + HMC431</b>
+<div style="font-size: 13px; color: #94a3b8">PLL-locked VCO chirp</div>
+</div>
+
+
+<div style="background: #0d1729; padding: 16px; border-right: 1px solid #1b2a44; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 12px; font-weight: 600; color: #fb923c">Transmit</div>
+<b style="color: #ffffff; font-size: 16px">TQP5525 PA</b>
+<div style="font-size: 13px; color: #94a3b8">C-band power stage</div>
+</div>
+
+
+<div style="background: #0d1729; padding: 16px; border-right: 1px solid #1b2a44; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 12px; font-weight: 600; color: #fb923c">Receive</div>
+<b style="color: #ffffff; font-size: 16px">Dual RX · ADL5802</b>
+<div style="font-size: 13px; color: #94a3b8">two mixer chains</div>
+</div>
+
+
+<div style="background: #0d1729; padding: 16px; border-right: 1px solid #1b2a44; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 12px; font-weight: 600; color: #fb923c">IF + ADC</div>
+<b style="color: #ffffff; font-size: 16px">ADA4940 · LTC2292</b>
+<div style="font-size: 13px; color: #94a3b8">IF conditioning, sampling</div>
+</div>
+
+
+<div style="background: #0d1729; padding: 16px; border-right: 1px solid #1b2a44; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 12px; font-weight: 600; color: #fb923c">FPGA</div>
+<b style="color: #ffffff; font-size: 16px">Artix-7 + MicroBlaze</b>
+<div style="font-size: 13px; color: #94a3b8">VHDL DSP and control</div>
+</div>
+
+
+<div style="background: #0d1729; padding: 16px; border-right: 1px solid #1b2a44; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 12px; font-weight: 600; color: #fb923c">Host</div>
+<b style="color: #ffffff; font-size: 16px">FT2232H → Radar Studio Pro</b>
+<div style="font-size: 13px; color: #94a3b8">USB FIFO streaming</div>
+</div>
+
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: flex-end; justify-content: space-between; margin: 48px 0 18px">
+<div style="display: flex; align-items: center; gap: 14px">
+<img src="assets/radar-studio-pro-icon.png" alt="Radar Studio Pro icon" style="width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 0 20px rgba(34,211,238,0.35)">
+<div>
+<h3 style="margin: 0; font-size: clamp(26px,3vw,36px); color: #ffffff; letter-spacing: 0.04em">RADAR STUDIO <span style="color: #22d3ee">PRO</span></h3>
+<div style="font-size: 15px; color: #94a3b8">Real-time FMCW analysis for FMCW3 and FMCW2 · Windows and Ubuntu · Turkish and English</div>
+</div>
+</div>
+<div style="font-size: 14px; color: #7c8ba6">v1.4 · Python · numba</div>
+</div>
+<div role="tablist" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px">
+
+<button type="button" class="tab" data-tg="rsp" data-ix="0" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #fb923c; background: #fb923c; color: #140a03">Live view</button>
+
+
+<button type="button" class="tab" data-tg="rsp" data-ix="1" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">Range-Doppler</button>
+
+
+<button type="button" class="tab" data-tg="rsp" data-ix="2" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">Noise &amp; gain</button>
+
+
+<button type="button" class="tab" data-tg="rsp" data-ix="3" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">SAR imaging</button>
+
+
+<button type="button" class="tab" data-tg="rsp" data-ix="4" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">Radar control</button>
+
+
+<button type="button" class="tab" data-tg="rsp" data-ix="5" onClick="" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">How it works</button>
+
+</div>
+
+<div class="tabpanel" data-tg="rsp" data-ix="0" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #2a2a40; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/radar-studio-pro.jpg" alt="Live view on a recorded FMCW3 log: range profile with CFAR detections and waterfall" style="display: block; width: 100%; aspect-ratio: 1600 / 960; object-fit: cover">
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">Live view</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">Range profile, waterfall and automatic target detection.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Range profile with CA-CFAR threshold</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Detection list with range, level and SNR</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Noise floor and integration gain</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Playback with seek, speed and loop</div>
+<div style="font-size: 13px; color: #7c8ba6">Real FMCW3 recording: 5.8 GHz, 100 MHz sweep.</div>
+</div>
+</div>
+
+
+<div class="tabpanel" data-tg="rsp" data-ix="1" style="display: none; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #2a2a40; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/rsp_rd.jpg" alt="Range-Doppler map" style="display: block; width: 100%; aspect-ratio: 1600 / 960; object-fit: cover">
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">Range-Doppler</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">Velocity and range of moving targets.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Windowed range-Doppler map</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Static clutter removal (MTI)</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Selectable CPI length</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Strongest mover readout</div>
+<div style="font-size: 13px; color: #7c8ba6">Shown with a simulated log.</div>
+</div>
+</div>
+
+
+<div class="tabpanel" data-tg="rsp" data-ix="2" style="display: none; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #2a2a40; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/rsp_gain.jpg" alt="Noise and gain page with the integration gain curve" style="display: block; width: 100%; aspect-ratio: 1600 / 960; object-fit: cover">
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">Noise &amp; gain</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">Measures what integration really buys on your own data.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Coherent vs non-coherent vs ideal 10·log N</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Phase coherence and suggested N</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>All four processing modes side by side</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Noise floor and near-reflection history</div>
+<div style="font-size: 13px; color: #7c8ba6">Shown with a simulated log.</div>
+</div>
+</div>
+
+
+<div class="tabpanel" data-tg="rsp" data-ix="3" style="display: none; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #2a2a40; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/rsp_sar.jpg" alt="SAR image formed from a straight-line pass" style="display: block; width: 100%; aspect-ratio: 1600 / 960; object-fit: cover">
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">SAR imaging</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">A focused image from a straight walk, with no GPS or IMU.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Range compression and automatic stop trimming</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Speed found by autofocus every 2 s</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Backprojection with beam weighting, numba-accelerated</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Radar, thermal and ice-gold palettes, 2400 px PNG</div>
+<div style="font-size: 13px; color: #7c8ba6">Shown with a simulated walking pass.</div>
+</div>
+</div>
+
+
+<div class="tabpanel" data-tg="rsp" data-ix="4" style="display: none; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #2a2a40; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/rsp_control.jpg" alt="Radar control page" style="display: block; width: 100%; aspect-ratio: 1600 / 960; object-fit: cover">
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">Radar control</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">Configure, stream and record the radar over FTDI.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Presets, chirp and receiver / transmitter settings</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>USB scan, connect and live data rate</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Timed or unlimited recording</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>FPGA console with every packet decoded</div>
+<div style="font-size: 13px; color: #7c8ba6"></div>
+</div>
+</div>
+
+
+<div class="tabpanel" data-tg="rsp" data-ix="5" style="display: none; flex-wrap: wrap; gap: 24px; align-items: flex-start; background: #0d1729; border: 1px solid #2a2a40; border-radius: 16px; padding: 14px">
+<div style="flex: 3 1 560px; min-width: 0; border-radius: 10px; overflow: hidden; background: #070d1a">
+<img src="assets/rsp_guide.jpg" alt="Built-in guide explaining FMCW" style="display: block; width: 100%; aspect-ratio: 1600 / 960; object-fit: cover">
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 10px 8px; display: flex; flex-direction: column; gap: 12px">
+<h4 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ffffff">How it works</h4>
+<p style="margin: 0; font-size: 15px; color: #a9b6cc">A built-in guide that explains every number with the open log’s own values.</p>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>FMCW, range and velocity formulas</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Windowing, dBFS and the noise floor</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>Integration gain, MTI and CFAR</div>
+<div style="display: flex; gap: 10px; font-size: 15px; color: #e2e8f0"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px #fb923c"></span>The radar range equation</div>
+<div style="font-size: 13px; color: #7c8ba6"></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ============ HARDWARE ============ -->
+<div id="hardware">
+<div style="max-width: 1280px; margin: 0 auto; padding: clamp(56px,7vw,104px) clamp(16px,4vw,48px)">
+<div style="font-family: Michroma, sans-serif; font-size: 14px; color: #22c55e">Hardware · KiCad</div>
+<h2 style="margin: 10px 0 28px; font-size: clamp(34px,4.2vw,54px); line-height: 1.04; color: #ffffff">Boards I designed</h2>
+<div id="repo-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px">
+
+<div style="background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px; font-weight: 600; color: #22d3ee">Flight controller</div>
+<b style="color: #ffffff; font-size: 18px">CKFLIGHT F4 V4</b>
+<div style="font-size: 14px; color: #a9b6cc">STM32F4 FC, also the official Betaflight target CKFLIGHTF4.</div>
+</div>
+
+
+<div style="background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px; font-weight: 600; color: #22d3ee">Flight controller</div>
+<b style="color: #ffffff; font-size: 18px">CKFLIGHT H7 V2</b>
+<div style="font-size: 14px; color: #a9b6cc">STM32H7 FC running the 8 kHz CKFLIGHT loop.</div>
+</div>
+
+
+<div style="background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px; font-weight: 600; color: #fb923c">Motor control</div>
+<b style="color: #ffffff; font-size: 18px">BLDC ESC</b>
+<div style="font-size: 14px; color: #a9b6cc">3-phase speed controller running BLHeli_S.</div>
+</div>
+
+
+<div style="background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px; font-weight: 600; color: #fb923c">Radar</div>
+<b style="color: #ffffff; font-size: 18px">FMCW3</b>
+<div style="font-size: 14px; color: #a9b6cc">6-layer board: Artix-7, ADF4158, HMC431, TQP5525.</div>
+</div>
+
+
+<div style="background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px; font-weight: 600; color: #a78bfa">FPGA / SoC</div>
+<b style="color: #ffffff; font-size: 18px">Zynq-7020 Ethernet</b>
+<div style="font-size: 14px; color: #a9b6cc">1 Gbps TCP server, PL writes DDR3 over AXI DMA.</div>
+</div>
+
+
+<div style="background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px; font-weight: 600; color: #22c55e">Radio</div>
+<b style="color: #ffffff; font-size: 18px">Uplink bridge, PDBs, TX/RX</b>
+<div style="font-size: 14px; color: #a9b6cc">ELRS uplink bridge, power boards and radio designs.</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- ============ ANTENNA ============ -->
+<div style="background: #0a1222; border-top: 1px solid #1b2a44; border-bottom: 1px solid #1b2a44">
+<div id="antenna" style="max-width: 1280px; margin: 0 auto; padding: clamp(56px,7vw,104px) clamp(16px,4vw,48px); display: flex; flex-wrap: wrap; gap: 36px 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: Michroma, sans-serif; font-size: 14px; color: #facc15">Antenna design · CST</div>
+<h2 style="margin: 0; font-size: clamp(34px,4.2vw,54px); line-height: 1.04; color: #ffffff">5.8 GHz patch antenna arrays</h2>
+<p style="margin: 0; font-size: 17px; color: #a9b6cc">5.8 GHz arrays designed in CST and laid out in KiCad, replacing the horn antennas on the radar.</p>
+
+<div style="display: flex; gap: 10px"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #facc15"></span><div style="font-size: 15px; color: #a9b6cc"><b style="color: #ffffff">Aperture-coupled patches</b> over an air gap for more bandwidth than series-fed FR-4.</div></div>
+
+
+<div style="display: flex; gap: 10px"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #facc15"></span><div style="font-size: 15px; color: #a9b6cc"><b style="color: #ffffff">4 × 8 array</b> with a corporate feed per column.</div></div>
+
+
+<div style="display: flex; gap: 10px"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #facc15"></span><div style="font-size: 15px; color: #a9b6cc"><b style="color: #ffffff">Four TQP5525 amplifiers,</b> one per column, driven by the radar’s own PA.</div></div>
+
+
+<div style="display: flex; gap: 10px"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #facc15"></span><div style="font-size: 15px; color: #a9b6cc"><b style="color: #ffffff">8-way Wilkinson</b> splitter/combiner designed as its own board.</div></div>
+
+
+<div style="display: flex; gap: 10px"><span style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #facc15"></span><div style="font-size: 15px; color: #a9b6cc"><b style="color: #ffffff">Target band</b> 5.3–5.9 GHz on 1.6 mm FR-4.</div></div>
+
+<div style="font-size: 13px; color: #7c8ba6">In development: first boards ordered from JLCPCB.</div>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; position: relative">
+<svg viewBox="0 0 640 500" style="display: block; width: 100%; height: auto; overflow: visible" role="img" aria-label="Exploded view of the 4 by 8 aperture-coupled patch array: patch layer over an air gap above the feed board, with a beam rising from the array">
+<defs>
+<linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"></stop><stop offset="1" stop-color="#e0a030"></stop></linearGradient>
+<linearGradient id="bm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#22d3ee" stop-opacity="0.55"></stop><stop offset="1" stop-color="#22d3ee" stop-opacity="0"></stop></linearGradient>
+<filter id="ag" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
+</defs>
+<g transform="translate(0 120)">
+<path d="M55 230L280 360L280 368L55 238Z" fill="#071a14"></path><path d="M280 360L505 230L505 238L280 368Z" fill="#0a241c"></path>
+<g transform="matrix(0.866 0.5 -0.866 0.5 280 100)">
+<rect x="0" y="0" width="260" height="260" rx="6" fill="none" stroke="#22d3ee" stroke-width="5" stroke-opacity="0.3" filter="url(#ag)"></rect><rect x="0" y="0" width="260" height="260" rx="6" fill="#0b2a20" stroke="#2a8f70" stroke-width="1.5"></rect>
+<g fill="none" stroke="#22d3ee" stroke-width="5" stroke-opacity="0.45" filter="url(#ag)"><path d="M40 8V250"></path><path d="M30 21H50"></path><path d="M30 52H50"></path><path d="M30 83H50"></path><path d="M30 114H50"></path><path d="M30 145H50"></path><path d="M30 176H50"></path><path d="M30 207H50"></path><path d="M30 238H50"></path><path d="M100 8V250"></path><path d="M90 21H110"></path><path d="M90 52H110"></path><path d="M90 83H110"></path><path d="M90 114H110"></path><path d="M90 145H110"></path><path d="M90 176H110"></path><path d="M90 207H110"></path><path d="M90 238H110"></path><path d="M160 8V250"></path><path d="M150 21H170"></path><path d="M150 52H170"></path><path d="M150 83H170"></path><path d="M150 114H170"></path><path d="M150 145H170"></path><path d="M150 176H170"></path><path d="M150 207H170"></path><path d="M150 238H170"></path><path d="M220 8V250"></path><path d="M210 21H230"></path><path d="M210 52H230"></path><path d="M210 83H230"></path><path d="M210 114H230"></path><path d="M210 145H230"></path><path d="M210 176H230"></path><path d="M210 207H230"></path><path d="M210 238H230"></path></g>
+<g fill="none" stroke="#7ff3ff" stroke-width="1.8"><path d="M40 8V250"></path><path d="M30 21H50"></path><path d="M30 52H50"></path><path d="M30 83H50"></path><path d="M30 114H50"></path><path d="M30 145H50"></path><path d="M30 176H50"></path><path d="M30 207H50"></path><path d="M30 238H50"></path><path d="M100 8V250"></path><path d="M90 21H110"></path><path d="M90 52H110"></path><path d="M90 83H110"></path><path d="M90 114H110"></path><path d="M90 145H110"></path><path d="M90 176H110"></path><path d="M90 207H110"></path><path d="M90 238H110"></path><path d="M160 8V250"></path><path d="M150 21H170"></path><path d="M150 52H170"></path><path d="M150 83H170"></path><path d="M150 114H170"></path><path d="M150 145H170"></path><path d="M150 176H170"></path><path d="M150 207H170"></path><path d="M150 238H170"></path><path d="M220 8V250"></path><path d="M210 21H230"></path><path d="M210 52H230"></path><path d="M210 83H230"></path><path d="M210 114H230"></path><path d="M210 145H230"></path><path d="M210 176H230"></path><path d="M210 207H230"></path><path d="M210 238H230"></path></g>
+<g fill="#ff9a3c" stroke="#ffd2a8" stroke-width="1"><circle cx="40" cy="252" r="6"></circle><circle cx="100" cy="252" r="6"></circle><circle cx="160" cy="252" r="6"></circle><circle cx="220" cy="252" r="6"></circle></g>
+</g>
+</g>
+<g stroke="#ff7a1a" stroke-width="3" stroke-linecap="round"><path d="M55 230V350"></path><path d="M280 100V220"></path><path d="M505 230V350"></path></g>
+<g transform="matrix(0.866 0.5 -0.866 0.5 280 100)">
+<rect x="0" y="0" width="260" height="260" rx="6" fill="none" stroke="#34e0a6" stroke-width="5" stroke-opacity="0.45" filter="url(#ag)"></rect><rect x="0" y="0" width="260" height="260" rx="6" fill="#0d3a2c" fill-opacity="0.82" stroke="#4ff0b8" stroke-width="1.5"></rect>
+<g fill="#22d3ee" fill-opacity="0.18"><rect x="31" y="19" width="18" height="4" rx="1"></rect><rect x="31" y="50" width="18" height="4" rx="1"></rect><rect x="31" y="81" width="18" height="4" rx="1"></rect><rect x="31" y="112" width="18" height="4" rx="1"></rect><rect x="31" y="143" width="18" height="4" rx="1"></rect><rect x="31" y="174" width="18" height="4" rx="1"></rect><rect x="31" y="205" width="18" height="4" rx="1"></rect><rect x="31" y="236" width="18" height="4" rx="1"></rect><rect x="91" y="19" width="18" height="4" rx="1"></rect><rect x="91" y="50" width="18" height="4" rx="1"></rect><rect x="91" y="81" width="18" height="4" rx="1"></rect><rect x="91" y="112" width="18" height="4" rx="1"></rect><rect x="91" y="143" width="18" height="4" rx="1"></rect><rect x="91" y="174" width="18" height="4" rx="1"></rect><rect x="91" y="205" width="18" height="4" rx="1"></rect><rect x="91" y="236" width="18" height="4" rx="1"></rect><rect x="151" y="19" width="18" height="4" rx="1"></rect><rect x="151" y="50" width="18" height="4" rx="1"></rect><rect x="151" y="81" width="18" height="4" rx="1"></rect><rect x="151" y="112" width="18" height="4" rx="1"></rect><rect x="151" y="143" width="18" height="4" rx="1"></rect><rect x="151" y="174" width="18" height="4" rx="1"></rect><rect x="151" y="205" width="18" height="4" rx="1"></rect><rect x="151" y="236" width="18" height="4" rx="1"></rect><rect x="211" y="19" width="18" height="4" rx="1"></rect><rect x="211" y="50" width="18" height="4" rx="1"></rect><rect x="211" y="81" width="18" height="4" rx="1"></rect><rect x="211" y="112" width="18" height="4" rx="1"></rect><rect x="211" y="143" width="18" height="4" rx="1"></rect><rect x="211" y="174" width="18" height="4" rx="1"></rect><rect x="211" y="205" width="18" height="4" rx="1"></rect><rect x="211" y="236" width="18" height="4" rx="1"></rect></g>
+<g fill="#ffd36a" filter="url(#ag)" opacity="0.5"><rect x="23" y="10" width="34" height="22" rx="2"></rect><rect x="23" y="41" width="34" height="22" rx="2"></rect><rect x="23" y="72" width="34" height="22" rx="2"></rect><rect x="23" y="103" width="34" height="22" rx="2"></rect><rect x="23" y="134" width="34" height="22" rx="2"></rect><rect x="23" y="165" width="34" height="22" rx="2"></rect><rect x="23" y="196" width="34" height="22" rx="2"></rect><rect x="23" y="227" width="34" height="22" rx="2"></rect><rect x="83" y="10" width="34" height="22" rx="2"></rect><rect x="83" y="41" width="34" height="22" rx="2"></rect><rect x="83" y="72" width="34" height="22" rx="2"></rect><rect x="83" y="103" width="34" height="22" rx="2"></rect><rect x="83" y="134" width="34" height="22" rx="2"></rect><rect x="83" y="165" width="34" height="22" rx="2"></rect><rect x="83" y="196" width="34" height="22" rx="2"></rect><rect x="83" y="227" width="34" height="22" rx="2"></rect><rect x="143" y="10" width="34" height="22" rx="2"></rect><rect x="143" y="41" width="34" height="22" rx="2"></rect><rect x="143" y="72" width="34" height="22" rx="2"></rect><rect x="143" y="103" width="34" height="22" rx="2"></rect><rect x="143" y="134" width="34" height="22" rx="2"></rect><rect x="143" y="165" width="34" height="22" rx="2"></rect><rect x="143" y="196" width="34" height="22" rx="2"></rect><rect x="143" y="227" width="34" height="22" rx="2"></rect><rect x="203" y="10" width="34" height="22" rx="2"></rect><rect x="203" y="41" width="34" height="22" rx="2"></rect><rect x="203" y="72" width="34" height="22" rx="2"></rect><rect x="203" y="103" width="34" height="22" rx="2"></rect><rect x="203" y="134" width="34" height="22" rx="2"></rect><rect x="203" y="165" width="34" height="22" rx="2"></rect><rect x="203" y="196" width="34" height="22" rx="2"></rect><rect x="203" y="227" width="34" height="22" rx="2"></rect></g>
+<g fill="url(#pg)" stroke="#fff1c2" stroke-width="0.8"><rect x="23" y="10" width="34" height="22" rx="2"></rect><rect x="23" y="41" width="34" height="22" rx="2"></rect><rect x="23" y="72" width="34" height="22" rx="2"></rect><rect x="23" y="103" width="34" height="22" rx="2"></rect><rect x="23" y="134" width="34" height="22" rx="2"></rect><rect x="23" y="165" width="34" height="22" rx="2"></rect><rect x="23" y="196" width="34" height="22" rx="2"></rect><rect x="23" y="227" width="34" height="22" rx="2"></rect><rect x="83" y="10" width="34" height="22" rx="2"></rect><rect x="83" y="41" width="34" height="22" rx="2"></rect><rect x="83" y="72" width="34" height="22" rx="2"></rect><rect x="83" y="103" width="34" height="22" rx="2"></rect><rect x="83" y="134" width="34" height="22" rx="2"></rect><rect x="83" y="165" width="34" height="22" rx="2"></rect><rect x="83" y="196" width="34" height="22" rx="2"></rect><rect x="83" y="227" width="34" height="22" rx="2"></rect><rect x="143" y="10" width="34" height="22" rx="2"></rect><rect x="143" y="41" width="34" height="22" rx="2"></rect><rect x="143" y="72" width="34" height="22" rx="2"></rect><rect x="143" y="103" width="34" height="22" rx="2"></rect><rect x="143" y="134" width="34" height="22" rx="2"></rect><rect x="143" y="165" width="34" height="22" rx="2"></rect><rect x="143" y="196" width="34" height="22" rx="2"></rect><rect x="143" y="227" width="34" height="22" rx="2"></rect><rect x="203" y="10" width="34" height="22" rx="2"></rect><rect x="203" y="41" width="34" height="22" rx="2"></rect><rect x="203" y="72" width="34" height="22" rx="2"></rect><rect x="203" y="103" width="34" height="22" rx="2"></rect><rect x="203" y="134" width="34" height="22" rx="2"></rect><rect x="203" y="165" width="34" height="22" rx="2"></rect><rect x="203" y="196" width="34" height="22" rx="2"></rect><rect x="203" y="227" width="34" height="22" rx="2"></rect></g>
+</g>
+<g stroke="#ff7a1a" stroke-width="3" stroke-linecap="round"><path d="M280 360V480"></path></g>
+<path d="M200 236 C 150 120, 222 30, 280 16 C 338 30, 410 120, 360 236 Z" fill="url(#bm)" opacity="0.55"></path><path d="M246 232 C 226 130, 252 50, 280 36 C 308 50, 334 130, 314 232 Z" fill="url(#bm)"></path>
+<g fill="none" stroke="#22d3ee" stroke-linecap="round"><path d="M226 150 Q280 120 334 150" stroke-opacity="0.8" stroke-width="2"></path><path d="M236 100 Q280 76 324 100" stroke-opacity="0.55" stroke-width="2"></path><path d="M248 56 Q280 40 312 56" stroke-opacity="0.35" stroke-width="2"></path></g>
+<g font-family="Inter, sans-serif" font-size="13" font-weight="600">
+<path d="M510 230H530" stroke="#facc15" stroke-opacity="0.7"></path><text x="536" y="235" fill="#ffe08a">patch layer</text>
+<path d="M510 290H530" stroke="#ff7a1a" stroke-opacity="0.7"></path><text x="536" y="295" fill="#fdba74">air gap</text>
+<path d="M510 350H530" stroke="#22d3ee" stroke-opacity="0.7"></path><text x="536" y="355" fill="#67e8f9">feed network</text>
+<text x="280" y="14" fill="#67e8f9" text-anchor="middle">main beam</text>
+</g>
+</svg>
+<div style="font-size: 13px; color: #7c8ba6; text-align: center">4 × 8 elements · one SMA and one TQP5525 per column · 5.3–5.9 GHz</div>
+</div>
+</div>
+</div>
+
+<!-- ============ OPEN SOURCE ============ -->
+<div id="projects" style="max-width: 1280px; margin: 0 auto; padding: clamp(56px,7vw,104px) clamp(16px,4vw,48px)">
+<div style="display: flex; flex-wrap: wrap; gap: 10px 40px; align-items: flex-end; justify-content: space-between; margin-bottom: 20px">
+<h2 style="margin: 0; font-size: clamp(30px,3.6vw,44px); line-height: 1.05; color: #ffffff">Open source on GitHub</h2>
+<div style="font-size: 15px; color: #94a3b8"><b style="color: #ffffff">42 original repositories</b> · <b style="color: #fb923c">450+ stars</b> · <b style="color: #ffffff">180+ forks</b> · 118 followers</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px">
+
+<button type="button" class="chip" data-cat="Featured" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 16px; border-radius: 999px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">Featured <span style="opacity: 0.7"></span></button>
+
+
+<button type="button" class="chip" data-cat="Radar &amp; RF" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 16px; border-radius: 999px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">Radar &amp; RF <span style="opacity: 0.7">11</span></button>
+
+
+<button type="button" class="chip" data-cat="Simulation" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 16px; border-radius: 999px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">Simulation <span style="opacity: 0.7">3</span></button>
+
+
+<button type="button" class="chip" data-cat="Flight control" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 16px; border-radius: 999px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">Flight control <span style="opacity: 0.7">4</span></button>
+
+
+<button type="button" class="chip" data-cat="Hardware" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 16px; border-radius: 999px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">Hardware <span style="opacity: 0.7">5</span></button>
+
+
+<button type="button" class="chip" data-cat="Embedded" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 16px; border-radius: 999px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">Embedded <span style="opacity: 0.7">9</span></button>
+
+
+<button type="button" class="chip" data-cat="AI" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 16px; border-radius: 999px; cursor: pointer; border: 1px solid #24375a; background: #0d1729; color: #e2e8f0">AI <span style="opacity: 0.7">3</span></button>
+
+
+<button type="button" class="chip" data-cat="All" style="font: 600 14px Inter, sans-serif; min-height: 40px; padding: 8px 16px; border-radius: 999px; cursor: pointer; border: 1px solid #22d3ee; background: #22d3ee; color: #04121a">All <span style="opacity: 0.7">35</span></button>
+
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px">
+
+<a class="repo" data-cat="Radar &amp; RF" data-top="1" href="https://github.com/ckflight/FMCW3" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #3b3020; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #fb923c">Radar &amp; RF</span><span style="color: #7c8ba6">VHDL</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">FMCW3</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">Dual-receiver FPGA radar: VHDL DSP, MicroBlaze control, FIR filters.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 115</span><span>28 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Radar &amp; RF" data-top="1" href="https://github.com/ckflight/FMCW-RADAR" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #3b3020; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #fb923c">Radar &amp; RF</span><span style="color: #7c8ba6">KiCad</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">FMCW-RADAR</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">FMCW radar hardware and software, 26 dBm output, about 250 m range.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 62</span><span>19 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Radar &amp; RF" data-top="1" href="https://github.com/ckflight/FMCW-RADAR-2v2" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #fb923c">Radar &amp; RF</span><span style="color: #7c8ba6">Python</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">FMCW-RADAR-2v2</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">Second-generation radar with Python processing, phase and SAR plots.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 31</span><span>13 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Radar &amp; RF" data-top="1" href="https://github.com/ckflight/FMCW3-Kicad" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #fb923c">Radar &amp; RF</span><span style="color: #7c8ba6">KiCad</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">FMCW3-Kicad</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">6-layer 5.8 GHz radar board: ADL5802, ADA4940, LTC2292, Artix-7, FT2232H.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 13</span><span>12 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Radar &amp; RF" data-top="1" href="https://github.com/ckflight/RF_SIGNAL_GENERATOR_HARDWARE" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #fb923c">Radar &amp; RF</span><span style="color: #7c8ba6">KiCad</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">RF_SIGNAL_GENERATOR_HARDWARE</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">MAX2871-based RF signal generator.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 12</span><span>3 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Radar &amp; RF" data-top="1" href="https://github.com/ckflight/ARTIX7_ADC_SAMPLER" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #fb923c">Radar &amp; RF</span><span style="color: #7c8ba6">VHDL</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">ARTIX7_ADC_SAMPLER</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">10 MSPS ADC sampled and streamed over FT2232H USB by an Artix-7.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 11</span><span>5 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Radar &amp; RF" data-top="0" href="https://github.com/ckflight/AoA-Estimation" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #fb923c">Radar &amp; RF</span><span style="color: #7c8ba6">Python</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">AoA-Estimation</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">Angle of arrival from two bladeRF 2.0 receive channels.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 8</span><span></span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Radar &amp; RF" data-top="0" href="https://github.com/ckflight/RF_DIRECTIONAL_BRIDGE" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #fb923c">Radar &amp; RF</span><span style="color: #7c8ba6">KiCad</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">RF_DIRECTIONAL_BRIDGE</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">Directional bridge covering 300 kHz to 13.5 GHz.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 6</span><span>4 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Radar &amp; RF" data-top="0" href="https://github.com/ckflight/1GHZ_DIFFERENTIAL_PROBE" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #fb923c">Radar &amp; RF</span><span style="color: #7c8ba6">KiCad</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">1GHZ_DIFFERENTIAL_PROBE</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">1 GHz differential oscilloscope probe.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 6</span><span>3 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Radar &amp; RF" data-top="0" href="https://github.com/ckflight/RF_ATTENUATOR_HARDWARE" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #fb923c">Radar &amp; RF</span><span style="color: #7c8ba6">KiCad</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">RF_ATTENUATOR_HARDWARE</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">7-bit digital step attenuator board.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 5</span><span>1 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Radar &amp; RF" data-top="0" href="https://github.com/ckflight/NRF24_TRANSCEIVER" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #fb923c">Radar &amp; RF</span><span style="color: #7c8ba6">KiCad</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">NRF24_TRANSCEIVER</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">KL27Z MCU with an NRF24 2.4 GHz transceiver and RF front end.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 2</span><span>2 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Simulation" data-top="1" href="https://github.com/ckflight/CST-ADS-Simulations" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #facc15">Simulation</span><span style="color: #7c8ba6">CST · ADS</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">CST-ADS-Simulations</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">Couplers, patch arrays, impedance and stability studies with S-parameters.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 14</span><span>7 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Simulation" data-top="0" href="https://github.com/ckflight/IQ-Modulation-Simulations" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #facc15">Simulation</span><span style="color: #7c8ba6">Python</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">IQ-Modulation-Simulations</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">BPSK, QPSK, 16-QAM and OFDM explained in Python.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 7</span><span>3 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Simulation" data-top="0" href="https://github.com/ckflight/Pulse-Radar-Python-Simulation" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #facc15">Simulation</span><span style="color: #7c8ba6">Python</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">Pulse-Radar-Python-Simulation</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">Matched-filter simulation of phase-coded radar pulses.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600"></span><span>1 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Flight control" data-top="0" href="https://github.com/ckflight/CKFLIGHT-H7" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #22d3ee">Flight control</span><span style="color: #7c8ba6">C</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">CKFLIGHT-H7</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">Light version of the CKFLIGHT firmware for STM32H743, bare-metal.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 2</span><span>3 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Flight control" data-top="0" href="https://github.com/ckflight/STM32F405RG_AHRS_ICM20602_FXOS8700S" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #22d3ee">Flight control</span><span style="color: #7c8ba6">C</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">STM32F405RG_AHRS_ICM20602_FXOS8700S</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">Madgwick AHRS on STM32F405 with my own bare-metal drivers.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 5</span><span>2 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Flight control" data-top="0" href="https://github.com/ckflight/MIMXRT1010_UART_SBUS" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #22d3ee">Flight control</span><span style="color: #7c8ba6">C</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">MIMXRT1010_UART_SBUS</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">Interrupt-driven SBUS receiver decoding on i.MX RT1010.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 3</span><span>2 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Flight control" data-top="0" href="https://github.com/ckflight/CKFLIGHT-Log-Analysis" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #22d3ee">Flight control</span><span style="color: #7c8ba6">Python</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">CKFLIGHT-Log-Analysis</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">CKFLIGHT blackbox log tools.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 1</span><span>1 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Hardware" data-top="1" href="https://github.com/ckflight/ESC-BLDC-HARDWARE" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #3b3020; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #22c55e">Hardware</span><span style="color: #7c8ba6">KiCad</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">ESC-BLDC-HARDWARE</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">3-phase BLDC speed controller hardware running BLHeli_S.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 110</span><span>42 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Hardware" data-top="0" href="https://github.com/ckflight/PDB_OSD_HARDWARE" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #22c55e">Hardware</span><span style="color: #7c8ba6">KiCad</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">PDB_OSD_HARDWARE</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">Power distribution board with analog video OSD overlay.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 5</span><span>3 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Hardware" data-top="0" href="https://github.com/ckflight/LINUX_BOARD" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #22c55e">Hardware</span><span style="color: #7c8ba6">KiCad</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">LINUX_BOARD</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">Custom AT91SAM9N12 embedded Linux board and its operating system.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 5</span><span>3 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Hardware" data-top="0" href="https://github.com/ckflight/FLIGHT_CONTROLLER_HARDWARE" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #22c55e">Hardware</span><span style="color: #7c8ba6">KiCad</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">FLIGHT_CONTROLLER_HARDWARE</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">Peripheral-rich SAM3X8E flight controller PCB.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 2</span><span>2 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Hardware" data-top="0" href="https://github.com/ckflight/STM32G431-4in1-ESC-KiCad" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #22c55e">Hardware</span><span style="color: #7c8ba6">KiCad</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">STM32G431-4in1-ESC-KiCad</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">4-in-1 ESC for FPV quadcopters on STM32G431.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 1</span><span>1 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Embedded" data-top="0" href="https://github.com/ckflight/ZYNQ7020-Ethernet-DDR3" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #a78bfa">Embedded</span><span style="color: #7c8ba6">C</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">ZYNQ7020-Ethernet-DDR3</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">Zynq ARM 1 Gbps TCP server; PL writes DDR3 over AXI DMA.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 3</span><span>2 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Embedded" data-top="0" href="https://github.com/ckflight/STM32F4-SDCard-FatFs-SPI-DMA" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #a78bfa">Embedded</span><span style="color: #7c8ba6">C</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">STM32F4-SDCard-FatFs-SPI-DMA</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">FatFs on SD card over SPI with DMA, STM32F405.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 4</span><span>2 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Embedded" data-top="0" href="https://github.com/ckflight/XC7A100T-Microblaze" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #a78bfa">Embedded</span><span style="color: #7c8ba6">VHDL</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">XC7A100T-Microblaze</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">MicroBlaze soft-core system on an Artix-7 XC7A100T.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 1</span><span>2 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Embedded" data-top="0" href="https://github.com/ckflight/XC7A35T-FT2232H-Sync" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #a78bfa">Embedded</span><span style="color: #7c8ba6">VHDL</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">XC7A35T-FT2232H-Sync</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">FT2232H synchronous USB FIFO on an Artix-7 XC7A35T.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600"></span><span></span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Embedded" data-top="0" href="https://github.com/ckflight/STM32N6570-Loader" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #a78bfa">Embedded</span><span style="color: #7c8ba6">C</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">STM32N6570-Loader</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">First-stage bootloader that starts an STM32N6 app from external flash.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600"></span><span></span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Embedded" data-top="0" href="https://github.com/ckflight/STM32N6570-Ethernet" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #a78bfa">Embedded</span><span style="color: #7c8ba6">C</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">STM32N6570-Ethernet</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">Ethernet on the STM32N6570.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600"></span><span></span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Embedded" data-top="0" href="https://github.com/ckflight/STM32H7S3L8-USB-CDC-HS" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #a78bfa">Embedded</span><span style="color: #7c8ba6">C</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">STM32H7S3L8-USB-CDC-HS</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">High-speed USB CDC with embedded PHY, app from XSPI NOR flash.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600"></span><span></span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Embedded" data-top="0" href="https://github.com/ckflight/MIMXRT1010_USBD_CDC" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #a78bfa">Embedded</span><span style="color: #7c8ba6">C</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">MIMXRT1010_USBD_CDC</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">USB CDC virtual COM port on i.MX RT1010.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 2</span><span>2 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="Embedded" data-top="0" href="https://github.com/ckflight/STM32MP157C-DK2-Linux-M4-OpenAMP-GTK" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #a78bfa">Embedded</span><span style="color: #7c8ba6">C</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">STM32MP157C-DK2-Linux-M4-OpenAMP-GTK</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">Linux on Cortex-A7 with a Cortex-M4 core over OpenAMP and a GTK UI.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600"></span><span></span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="AI" data-top="1" href="https://github.com/ckflight/RADAR_24GHZ_NEURAL_NETWORK" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #f472b6">AI</span><span style="color: #7c8ba6">Python</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">RADAR_24GHZ_NEURAL_NETWORK</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">24 GHz radar data with neural-network object detection.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 16</span><span>4 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="AI" data-top="0" href="https://github.com/ckflight/STM32N6570-ThreadX-Ethernet-USB-CDC-AI-Face-Detection" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #f472b6">AI</span><span style="color: #7c8ba6">C</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">STM32N6570-ThreadX-Ethernet-USB-CDC-AI-Face-Detection</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">STM32N6 face detection on the NPU with USB and 1 Gbit Ethernet.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600"></span><span></span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+
+<a class="repo" data-cat="AI" data-top="0" href="https://github.com/ckflight/NEURAL_NETWORK_WORD_RECOGNITION" style="display: flex; flex-direction: column; gap: 8px; background: #0d1729; border: 1px solid #1b2a44; border-radius: 12px; padding: 20px; color: #e2e8f0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600"><span style="color: #f472b6">AI</span><span style="color: #7c8ba6">MATLAB</span></div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.2; color: #ffffff; overflow-wrap: anywhere">NEURAL_NETWORK_WORD_RECOGNITION</h3>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #a9b6cc">Neural network that recognises spoken numbers.</p>
+<div style="display: flex; gap: 18px; font-size: 14px; color: #94a3b8; padding-top: 10px; border-top: 1px solid #1b2a44"><span style="color: #fb923c; font-weight: 600">★ 2</span><span>1 forks</span><span style="margin-left: auto; color: #22d3ee">View ›</span></div>
+</a>
+
+</div>
+<p style="margin: 22px 0 0; font-size: 15px; color: #94a3b8">35 of my own designs, from RF boards to FPGA and edge AI. Everything is on <a href="https://github.com/ckflight?tab=repositories" style="font-weight: 600">github.com/ckflight</a>.</p>
+</div>
+
+<!-- ============ CONTACT ============ -->
+<div id="contact" style="position: relative; overflow: hidden">
+<svg viewBox="0 0 1440 240" preserveAspectRatio="none" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 240px" aria-hidden="true">
+<defs><linearGradient id="hz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"></stop><stop offset="1" stop-color="#8b5cf6"></stop></linearGradient></defs>
+<path d="M0 170 C 160 110, 260 120, 380 150 S 620 90, 760 140 S 1060 110, 1200 130 S 1380 100, 1440 120 L1440 240 L0 240 Z" fill="#0b1630"></path>
+<path d="M0 170 C 160 110, 260 120, 380 150 S 620 90, 760 140 S 1060 110, 1200 130 S 1380 100, 1440 120" fill="none" stroke="url(#hz)" stroke-width="2.5"></path>
+<path d="M0 200 C 200 160, 340 175, 520 190 S 860 150, 1040 175 S 1320 160, 1440 170" fill="none" stroke="url(#hz)" stroke-opacity="0.35" stroke-width="1.5"></path>
+</svg>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(40px,6vw,72px) clamp(16px,4vw,48px) 200px; display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 460px; min-width: 0">
+<h2 style="margin: 0 0 12px; font-size: clamp(30px,3.6vw,44px); line-height: 1.05; color: #ffffff">Contact</h2>
+<p style="margin: 0; font-size: 17px; color: #a9b6cc">Antennas, RF, embedded software, hardware, AI and drones. Based in Ankara, Türkiye.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="https://github.com/ckflight" style="background: #22d3ee; color: #04121a; padding: 13px 20px; border-radius: 8px; font-weight: 600">GitHub</a>
+<a href="https://linkedin.com/in/cenkkeskin" style="border: 1.5px solid #3b4b70; color: #ffffff; padding: 12px 20px; border-radius: 8px; font-weight: 600">LinkedIn</a>
+<a href="https://instagram.com/ckflight_" style="border: 1.5px solid #3b4b70; color: #ffffff; padding: 12px 20px; border-radius: 8px; font-weight: 600">Instagram</a>
+</div>
+</div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px,4vw,48px) 22px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px; color: #94a3b8"><span>© 2026 Cenk Keskin · CKFLIGHT</span><span style="color: #22c55e">● Connected</span></div>
+</div>
+
+</div>
+
+<script>
+{
+  const chips = [...document.querySelectorAll('.chip')];
+  const cards = [...document.querySelectorAll('.repo')];
+  const paint = (cat) => {
+    chips.forEach((c) => {
+      const on = c.dataset.cat === cat;
+      c.style.background = on ? '#22d3ee' : '#0d1729';
+      c.style.color = on ? '#04121a' : '#e2e8f0';
+      c.style.borderColor = on ? '#22d3ee' : '#24375a';
+      c.setAttribute('aria-pressed', on);
+    });
+    cards.forEach((r) => {
+      const show = cat === 'All' || (cat === 'Featured' ? r.dataset.top === '1' : r.dataset.cat === cat);
+      r.style.display = show ? 'flex' : 'none';
+    });
+  };
+  chips.forEach((c) => c.addEventListener('click', () => paint(c.dataset.cat)));
+  paint('Featured');
+  document.querySelectorAll('.tab').forEach((btn) => btn.addEventListener('click', () => {
+    const g = btn.dataset.tg, ix = btn.dataset.ix;
+    document.querySelectorAll('.tab[data-tg="' + g + '"]').forEach((b) => {
+      const on = b.dataset.ix === ix;
+      b.style.background = on ? '#22d3ee' : '#0d1729';
+      b.style.color = on ? '#04121a' : '#e2e8f0';
+      b.style.borderColor = on ? '#22d3ee' : '#24375a';
+    });
+    document.querySelectorAll('.tabpanel[data-tg="' + g + '"]').forEach((p) => {
+      p.style.display = p.dataset.ix === ix ? 'flex' : 'none';
+      p.querySelectorAll('video').forEach((v) => { if (p.style.display === 'none') v.pause(); else if (v.getAttribute('src')) v.play().catch(() => {}); });
+    });
+  }));
+}
+</script>
+</body>
+</html>
